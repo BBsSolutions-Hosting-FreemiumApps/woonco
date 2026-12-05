@@ -77,7 +77,7 @@ export default function HomePage() {
           Meer verhalen
         </h2>
         <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {sorted.slice(-4).map((article) => (
+          {latest.slice(4, 8).map((article) => (
             <ThumbTeaser key={article.slug} article={article} />
           ))}
         </div>
