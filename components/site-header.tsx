@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { CalendarDays, Map, MenuIcon, Newspaper, Plus, Search, Users } from 'lucide-react'
+import { CalendarDays, Map, Newspaper, Plus, Search, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { MobileNav } from '@/components/mobile-nav'
 import { articleCategories } from '@/lib/content'
 
 const mainNav = [
@@ -26,36 +26,7 @@ export function SiteHeader() {
       <div className="bg-forest text-forest-foreground">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
           <div className="flex items-center gap-3">
-            <Sheet>
-              <SheetTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-forest-foreground hover:bg-forest-foreground/10 hover:text-forest-foreground lg:hidden"
-                  />
-                }
-              >
-                <MenuIcon />
-                <span className="sr-only">Menu openen</span>
-              </SheetTrigger>
-              <SheetContent side="left">
-                <SheetHeader>
-                  <SheetTitle>Menu</SheetTitle>
-                </SheetHeader>
-                <nav aria-label="Mobiel menu" className="flex flex-col px-4">
-                  {mainNav.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="border-b py-3 font-medium hover:text-primary"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
+            <MobileNav items={mainNav} />
             <Link href="/" className="flex items-center gap-2" aria-label="Samenhuis.nl home">
               <span className="flex size-8 items-center justify-center rounded-md bg-accent font-heading text-lg font-extrabold text-accent-foreground">
                 S

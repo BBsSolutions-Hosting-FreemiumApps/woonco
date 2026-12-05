@@ -55,7 +55,7 @@ export function AgendaList() {
               type="button"
               size="sm"
               variant={activeFilter === filter ? 'default' : 'outline'}
-              className="shrink-0 bg-card"
+              className={activeFilter === filter ? 'shrink-0' : 'shrink-0 bg-card'}
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
             >

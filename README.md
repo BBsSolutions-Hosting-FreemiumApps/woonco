@@ -10,19 +10,16 @@ This repository is linked to a [v0](https://v0.app) project. You can continue de
 
 ## Getting Started
 
-First, run the development server:
+Dit project gebruikt pnpm (versie vastgelegd in `packageManager` in `package.json`; activeer met `corepack enable`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+pnpm install
+pnpm dev        # ontwikkelserver op http://localhost:3000
+pnpm typecheck  # TypeScript-controle
+pnpm build      # productie-build (faalt bij typefouten)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Alle artikelen, advertenties en agenda-items zijn voorbeeldinhoud: zie `lib/content.ts` en `components/news/agenda-list.tsx`. De formulieren versturen niets.
 
 ## Learn More
 
